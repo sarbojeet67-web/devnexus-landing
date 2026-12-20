@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DevNexus — Mobile 104-Key Virtual Keyboard & Developer Utility</title>
+  <meta name="description" content="DevNexus is a lightweight mobile developer utility featuring a 104-key virtual keyboard with shortcut support for fast coding and terminal workflows on Android." />
+  <meta name="theme-color" content="#0b0f17" />
+
+  <!-- WhatsApp / Social Share Preview Tags -->
+  <meta property="og:title" content="DevNexus — Mobile Developer Utility" />
+  <meta property="og:description" content="104-key virtual keyboard with Ctrl, Alt, Esc, Tab, and shortcut combos right on your phone." />
+  <meta property="og:type" content="website" />
+
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121a27;
+      --surface-2: #192334;
+      --text: #eef3fb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #06131c;
+      --border: #243247;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.12), transparent 36%), var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 16px 56px;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(36, 50, 71, 0.6);
+      margin-bottom: 36px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-link {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .nav-link:hover { color: var(--text); }
+
+    /* Hero */
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.25rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 60ch;
+      margin-bottom: 26px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: var(--accent-dark); border-color: var(--accent); }
+    .btn-secondary { background: var(--surface); color: var(--text); }
+
+    /* Interactive Demo */
+    .demo-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 36px;
+    }
+
+    .demo-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .demo-status {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+    }
+
+    .keyboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(58px, 1fr));
+      gap: 8px;
+    }
+
+    .key {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 6px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s ease;
+    }
+
+    .key:hover, .key.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface-2);
+    }
+
+    /* Features */
+    .section-title {
+      font-size: 1.35rem;
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(36, 50, 71, 0.6);
+      padding-top: 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <a class="brand" href="#">Dev<span>Nexus</span></a>
+      <a class="nav-link" href="#features">Features</a>
+    </nav>
+
+    <header>
+      <span class="badge">Mobile-First Developer Utility</span>
+      <h1>104-key shortcuts, built for your phone.</h1>
+      <p class="subtitle">
+        DevNexus gives mobile developers fast access to modifier keys, navigation arrows, and coding shortcuts without struggling on cramped touch keyboards.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#demo">Try Key Demo</a>
+        <a class="btn btn-secondary" href="#features">See What's Inside</a>
+      </div>
+    </header>
+
+    <section id="demo" class="demo-box">
+      <div class="demo-header">
+        <strong>Interactive Shortcut Strip</strong>
+        <span class="demo-status" id="keyStatus">Tap any key to test</span>
+      </div>
+      <div class="keyboard" id="keyboard"></div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Why DevNexus?</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Full Shortcut Control</h3>
+          <p>Quick access to Ctrl, Alt, Esc, Tab, Home, End, and arrow keys for Termux and code editors.</p>
+        </article>
+        <article class="card">
+          <h3>Tactile Tap Feedback</h3>
+          <p>Subtle haptic vibration and instant visual highlights make key presses feel sharp and reliable.</p>
+        </article>
+        <article class="card">
+          <h3>Lightweight Footprint</h3>
+          <p>Pure static HTML, CSS, and JavaScript—loads fast even on slow mobile networks.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      Built by Sanju &bull; Hosted on GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    const keys = [
+      "ESC", "CTRL", "ALT", "TAB", "F1", "F2",
+      "HOME", "END", "PGUP", "PGDN", "↑", "↓", "←", "→", "DEL"
+    ];
+
+    const keyboard = document.getElementById("keyboard");
+    const status = document.getElementById("keyStatus");
+
+    keys.forEach((label) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "key";
+      btn.textContent = label;
+
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".key").forEach((el) => el.classList.remove("active"));
+        btn.classList.add("active");
+        status.textContent = `Key triggered: ${label}`;
+        if (navigator.vibrate) navigator.vibrate(15);
+      });
+
+      keyboard.appendChild(btn);
+    });
+  </script>
+</body>
+</html>
